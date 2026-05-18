@@ -1,0 +1,78 @@
+spring:
+  application:
+    name: result-aggregator
+  datasource:
+    url: ${POSTGRES_URL:jdbc:postgresql://localhost:5432/bioinformatics}
+    username: ${POSTGRES_USER:bioinf}
+    password: ${POSTGRES_PASSWORD:bioinf123}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: false
+  boot:
+    admin:
+      client:
+        url: http://localhost:8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    prometheus:
+      enabled: true
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+        descriptions: true
+    tags:
+      application: ${spring.application.name}
+
+server:
+  port: 8081
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  heatmap:
+    update-interval: 30000
+  gene-regions:
+    regions:
+      - name: BRCA1
+        chrom: chr17
+        startPos: 43044295
+        endPos: 43125483
+        description: Breast cancer 1 gene
+      - name: BRCA2
+        chrom: chr13
+        startPos: 32315086
+        endPos: 32400266
+        description: Breast cancer 2 gene
+      - name: TP53
+        chrom: chr17
+        startPos: 7668402
+        endPos: 7687490
+        description: Tumor protein p53
+      - name: EGFR
+        chrom: chr7
+        startPos: 55019017
+        endPos: 55211628
+        description: Epidermal growth factor receptor
+      - name: KRAS
+        chrom: chr12
+        startPos: 25205246
+        endPos: 25250929
+        description: KRAS proto-oncogene

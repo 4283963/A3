@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: compute-engine
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:admin}
+    password: ${RABBITMQ_PASSWORD:admin123}
+    listener:
+      simple:
+        prefetch: 1
+        acknowledge-mode: manual
+  datasource:
+    url: ${POSTGRES_URL:jdbc:postgresql://localhost:5432/bioinformatics}
+    username: ${POSTGRES_USER:bioinf}
+    password: ${POSTGRES_PASSWORD:bioinf123}
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+app:
+  native-lib-path: ${NATIVE_LIB_PATH:./native}
+  reference-genome: ${REFERENCE_GENOME:ATCGATCGATCGATCGATCGATCGATCGATCG}
+
+server:
+  port: 8082
